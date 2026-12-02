@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-brand-dark: #123D32;
+  --color-brand-primary: #16A34A;
+  --color-brand-light: #86EFAC;
+  --color-surface-canvas: #F8FAFC;
+  --color-surface-card: #FFFFFF;
+  --color-text-muted: #64748B;
+  --color-alert-red: #DC2626;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes cta-gentle-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 12px 26px -6px rgba(22, 163, 74, 0.45);
+  }
+  50% {
+    transform: scale(1.015);
+    box-shadow: 0 16px 34px -4px rgba(22, 163, 74, 0.58);
+  }
+}
+
+.cta-gentle-pulse {
+  animation: cta-gentle-pulse 2.4s ease-in-out infinite;
+}
+
+.cta-gentle-pulse:hover {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
