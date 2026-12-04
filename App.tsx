@@ -28,6 +28,7 @@ import {
 } from './utils/metaPixel';
 import { Navbar } from './components/Navbar';
 import { UrgencyBar } from './components/UrgencyBar';
+import { ProductMockupGallery } from './components/ProductMockupGallery';
 import { BonusCoverMockup } from './components/BonusCoverMockup';
 import { GuaranteeSeal } from './components/GuaranteeSeal';
 import { FaqSection } from './components/FaqSection';
@@ -312,6 +313,8 @@ export default function App() {
                 );
               })}
             </div>
+
+            <ProductMockupGallery />
           </div>
         </section>
 
