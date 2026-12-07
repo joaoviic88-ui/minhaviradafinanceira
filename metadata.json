@@ -1,0 +1,6 @@
+{
+  "name": "Plano Livre de Dívidas — Minha Virada Financeira",
+  "description": "Organize suas dívidas, escolha sua estratégia de pagamento e acompanhe um plano automático mês a mês até chegar a R$ 0 em dívidas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
