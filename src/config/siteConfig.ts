@@ -10,7 +10,7 @@
 export const CHECKOUT_URL = 'https://pay.cakto.com.br/zjs9cpk_1399388';
 
 export const HERO_MOCKUP_IMAGE =
-  '/assets/aistudio/Minha_Virada_Financeira__Dashboard_de_D_vidas_557ddc64.png';
+  '/assets/aistudio/Gemini_Generated_Image_8khnmh8khnmh8khn_7188862a.jpeg';
 
 /**
  * Configuração do Meta Pixel.

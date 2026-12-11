@@ -19,20 +19,15 @@ export const MobileStickyBar: React.FC<MobileStickyBarProps> = ({
       aria-label="Acesso rápido à oferta"
       className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 px-4 py-2.5 shadow-[0_-8px_24px_-8px_rgba(15,23,42,0.12)] backdrop-blur-md md:hidden"
     >
-      <div className="mx-auto flex max-w-lg items-center justify-between gap-3">
-        <p className="min-w-0 text-[13px] font-semibold leading-snug text-[#123D32] tabular-nums">
-          Minha Virada Financeira —{' '}
-          <span className="font-bold text-[#16A34A]">R$ 27,90</span>
-        </p>
-
+      <div className="mx-auto max-w-lg">
         <a
           href={CHECKOUT_URL}
           target={isCheckoutPlaceholder() ? undefined : '_blank'}
           rel={isCheckoutPlaceholder() ? undefined : 'noopener noreferrer'}
           onClick={(e) => handleCheckoutClick(e, 'sticky_mobile', onPlaceholderNotice)}
-          className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-lg bg-[#16A34A] px-4 py-2.5 text-[13px] font-bold tracking-wide text-white shadow-sm transition-colors duration-150 hover:bg-[#15803D] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#123D32]"
+          className="inline-flex min-h-[48px] w-full items-center justify-center rounded-xl border-b-4 border-[#14532D] bg-[#16A34A] px-4 py-3 text-center text-[14px] font-bold tracking-wide text-white shadow-sm transition-all duration-150 hover:bg-[#15803D] active:translate-y-[1px] active:border-b-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#123D32]"
         >
-          QUERO COMEÇAR
+          QUERO MINHA PLANILHA AGORA!
         </a>
       </div>
     </div>

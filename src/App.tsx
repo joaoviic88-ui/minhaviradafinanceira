@@ -1,14 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   Check,
-  AlertCircle,
   ArrowRight,
-  ListChecks,
-  CalendarClock,
-  CalendarRange,
-  GitCompare,
   ShieldCheck,
   Gift,
+  Eye,
+  Wallet,
+  CalendarCheck2,
+  TrendingUp,
 } from 'lucide-react';
 import {
   BRAND_INFO,
@@ -21,65 +20,35 @@ import {
   isCheckoutPlaceholder,
   trackViewContent,
 } from './utils/metaPixel';
-import { Navbar } from './components/Navbar';
-import { UrgencyBar } from './components/UrgencyBar';
-import { ProductMockupGallery } from './components/ProductMockupGallery';
+import { InsideSpreadsheetMarquee } from './components/InsideSpreadsheetMarquee';
 import { BonusCoverMockup } from './components/BonusCoverMockup';
 import { GuaranteeSeal } from './components/GuaranteeSeal';
 import { FaqSection } from './components/FaqSection';
 import { LegalModal, type LegalDocType } from './components/LegalModal';
 import { MobileStickyBar } from './components/MobileStickyBar';
 
-const PROBLEM_CARDS = [
+const CORE_BENEFITS = [
   {
-    index: '01',
-    title: 'Não sabe exatamente quanto deve.',
+    icon: Eye,
+    title: 'Visualizar todas as suas dívidas',
     description:
-      'Suas dívidas estão espalhadas entre cartões, empréstimos e outras contas.',
+      'Saiba exatamente quanto deve e organize tudo em um único lugar.',
   },
   {
-    index: '02',
-    title: 'Não sabe qual dívida pagar primeiro.',
+    icon: Wallet,
+    title: 'Planejar pagamentos com base no que cabe no seu bolso',
     description:
-      'Todo mês, você precisa decidir qual conta pagar e qual deixar para depois.',
+      'Defina quanto consegue pagar por mês de acordo com o que cabe no seu bolso.',
   },
   {
-    index: '03',
-    title: 'Paga, mas a dívida não diminui.',
-    description:
-      'Os juros e as novas contas fazem parecer que você está sempre no mesmo lugar.',
+    icon: CalendarCheck2,
+    title: 'Saber como organizar a quitação das suas dívidas',
+    description: 'Tenha um cronograma para acompanhar seus pagamentos.',
   },
   {
-    index: '04',
-    title: 'Não sabe quando vai conseguir quitar tudo.',
-    description:
-      'Sem um plano de pagamento, fica difícil acompanhar seu progresso e enxergar o fim das dívidas.',
-  },
-];
-
-const SOLUTION_FEATURES = [
-  {
-    icon: ListChecks,
-    title: 'Todas as suas dívidas em um só lugar',
-    description: 'Cadastre até 20 dívidas e saiba quanto deve ao todo.',
-  },
-  {
-    icon: CalendarRange,
-    title: 'Um plano para cada pagamento',
-    description:
-      'Organize seu calendário, acompanhe os pagamentos e marque as contas quitadas.',
-  },
-  {
-    icon: CalendarClock,
-    title: 'Acompanhe seu progresso',
-    description:
-      'Veja quanto ainda falta pagar e acompanhe a previsão de quitação das suas dívidas.',
-  },
-  {
-    icon: GitCompare,
-    title: 'Escolha sua estratégia de pagamento',
-    description:
-      'Compare os métodos Bola de Neve e Avalanche e veja como cada um organiza suas dívidas.',
+    icon: TrendingUp,
+    title: 'Enxergar seu progresso',
+    description: 'Acompanhe o que já pagou e o que ainda falta pagar.',
   },
 ];
 
@@ -152,29 +121,37 @@ export default function App() {
 
   return (
     <div className="min-h-screen w-full overflow-x-clip bg-[#F8FAFC] text-[#0F172A]">
-      <UrgencyBar />
-      <Navbar onPlaceholderNotice={handlePlaceholderNotice} />
-
       <main>
         {/* SEÇÃO 1 — HERO (PRIMEIRA DOBRA) */}
         <section ref={heroRef} className="border-b border-slate-200/80 bg-white">
           <div className="mx-auto max-w-4xl px-5 pt-8 pb-11 text-center sm:px-6 sm:py-14 lg:px-8 lg:py-16">
+            <div className="mb-4 flex justify-center sm:mb-5">
+              <div className="inline-flex items-center gap-2 rounded-full bg-[#16A34A] px-4 py-1.5 text-[11.5px] font-bold tracking-wider uppercase text-white shadow-sm min-[375px]:text-[12.5px] sm:px-5 sm:py-2 sm:text-[13px]">
+                <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>COMPRA 100% SEGURA E PROTEGIDA</span>
+              </div>
+            </div>
+
             <h1 className="mx-auto max-w-3xl font-display text-[25px] font-bold uppercase leading-[1.18] tracking-tight text-[#123D32] text-balance min-[375px]:text-[28px] min-[414px]:text-[30px] sm:text-[36px] lg:text-[42px] lg:leading-[1.15]">
-              CHEGA DE OLHAR PARA SUAS DÍVIDAS SEM SABER POR ONDE COMEÇAR.
+              TEM DÍVIDAS, MAS NÃO SABE COMO COMEÇAR A PAGAR? ORGANIZE TUDO EM UM SÓ LUGAR.
             </h1>
 
             <div className="mt-6 sm:mt-8">
               <img
                 src={HERO_MOCKUP_IMAGE}
-                alt="Planilha Minha Virada Financeira aberta no notebook e celular exibindo dashboard de dívidas, evolução mensal e cronograma"
+                alt="Planilha Minha Virada Financeira no notebook e celular com os dois bônus gratuitos incluídos"
                 referrerPolicy="no-referrer"
-                className="mx-auto h-auto w-full max-w-[680px] rounded-2xl border border-slate-200/80 object-contain shadow-[0_18px_42px_-16px_rgba(18,61,50,0.18)]"
+                className="mx-auto h-auto w-full max-w-[520px] rounded-2xl border border-slate-200/80 bg-white object-contain shadow-[0_18px_42px_-16px_rgba(18,61,50,0.16)] sm:max-w-[560px]"
               />
             </div>
 
             <p className="mx-auto mt-6 max-w-2xl text-[15.5px] leading-[1.6] text-[#64748B] min-[375px]:text-[16px] sm:mt-8 sm:text-lg">
-              Organize todas as suas dívidas em um só lugar, descubra quanto precisa pagar por
-              mês e visualize um caminho para conquistar sua liberdade financeira.
+              Com a{' '}
+              <strong className="font-semibold text-[#16A34A]">
+                Planilha Minha Virada Financeira
+              </strong>
+              , organize todas as suas dívidas em um só lugar, defina quanto consegue pagar por
+              mês e acompanhe seu plano para quitar cada uma delas.
             </p>
 
             <div className="mt-6 sm:mt-7">
@@ -185,112 +162,113 @@ export default function App() {
                 onClick={(e) =>
                   handleCheckoutClick(e, 'hero', handlePlaceholderNotice)
                 }
-                className="inline-flex min-h-[54px] w-full items-center justify-center gap-2 rounded-xl bg-[#16A34A] px-6 py-4 text-center text-[15px] font-bold tracking-wide text-white shadow-sm transition-colors duration-150 hover:bg-[#15803D] min-[375px]:text-[16px] sm:w-auto sm:px-8 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#123D32]"
+                className="inline-flex min-h-[56px] w-full items-center justify-center gap-2 rounded-xl border-b-4 border-[#14532D] bg-[#16A34A] px-6 py-4 text-center text-[15.5px] font-bold tracking-wide text-white shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#15803D] active:translate-y-[2px] active:border-b-2 min-[375px]:text-[16px] sm:w-auto sm:px-9 sm:text-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#123D32]"
               >
-                <span>QUERO ORGANIZAR MINHAS DÍVIDAS</span>
-                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>QUERO ACESSAR A PLANILHA</span>
+                <ArrowRight className="h-5 w-5 shrink-0" aria-hidden="true" />
               </a>
-
-              <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[13px] font-medium text-[#64748B] sm:text-sm">
-                <span className="inline-flex items-center gap-1.5">
-                  <Check className="h-3.5 w-3.5 text-[#16A34A]" aria-hidden="true" />
-                  Acesso digital.
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <Check className="h-3.5 w-3.5 text-[#16A34A]" aria-hidden="true" />
-                  Pagamento único.
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <Check className="h-3.5 w-3.5 text-[#16A34A]" aria-hidden="true" />
-                  Utilize no Google Sheets.
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <Check className="h-3.5 w-3.5 text-[#16A34A]" aria-hidden="true" />
-                  Comece no seu ritmo.
-                </span>
-              </div>
             </div>
           </div>
         </section>
 
-        {/* SEÇÃO 2 — IDENTIFICAÇÃO COM O PROBLEMA */}
-        <section className="py-12 sm:py-20">
+        {/* SEÇÃO 2 — VEJA A PLANILHA POR DENTRO (CARROSSEL INFINITO) */}
+        <InsideSpreadsheetMarquee />
+
+        {/* NOVA SEÇÃO — PRINCIPAIS BENEFÍCIOS */}
+        <section className="border-b border-slate-200/80 bg-white py-12 sm:py-20">
           <div className="mx-auto max-w-5xl px-5 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-3xl text-center">
-              <h2 className="font-display text-[24px] font-bold leading-[1.22] tracking-tight text-[#123D32] text-balance min-[390px]:text-[26px] sm:text-3xl">
-                Você paga suas dívidas, mas parece que nunca consegue sair delas?
+              <h2 className="font-display text-[24px] font-bold uppercase leading-[1.22] tracking-tight text-[#123D32] text-balance min-[390px]:text-[26px] sm:text-3xl">
+                ESSA PLANILHA É IDEAL PARA VOCÊ QUE DESEJA
               </h2>
             </div>
 
             <div className="mt-8 grid grid-cols-1 gap-4 sm:mt-10 sm:grid-cols-2 sm:gap-5">
-              {PROBLEM_CARDS.map((card) => (
-                <div
-                  key={card.index}
-                  className="flex items-start gap-3.5 rounded-xl border border-slate-200 bg-white p-5 shadow-[0_4px_16px_-8px_rgba(15,23,42,0.06)] sm:gap-4 sm:p-6"
-                >
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#DC2626]/10 text-[#DC2626]">
-                    <AlertCircle className="h-5 w-5" aria-hidden="true" />
-                  </div>
-                  <div className="min-w-0">
-                    <h3 className="font-display text-[17px] font-bold leading-snug text-[#123D32] sm:text-[18px]">
-                      {card.title}
-                    </h3>
-                    <p className="mt-1.5 text-[15px] leading-[1.58] text-[#64748B] sm:text-[15.5px]">
-                      {card.description}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* SEÇÃO 3 — APRESENTAÇÃO DA SOLUÇÃO */}
-        <section id="solucao" className="border-y border-slate-200/80 bg-white py-12 sm:py-20">
-          <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
-            <div className="mx-auto max-w-3xl text-center">
-              <h2 className="font-display text-[24px] font-bold leading-[1.22] tracking-tight text-[#123D32] text-balance min-[390px]:text-[26px] sm:text-3xl">
-                Organize suas dívidas e descubra por onde começar.
-              </h2>
-              <p className="mt-3.5 text-[15.5px] leading-[1.6] text-[#64748B] min-[375px]:text-[16px] sm:mt-4 sm:text-lg">
-                A <strong className="font-semibold text-[#123D32]">Minha Virada Financeira</strong>{' '}
-                reúne suas contas em um só lugar e ajuda você a montar um plano de pagamento de
-                acordo com o que pode pagar por mês.
-              </p>
-            </div>
-
-            <div className="mx-auto mt-8 grid max-w-5xl grid-cols-1 gap-4 sm:mt-10 sm:grid-cols-2 sm:gap-5">
-              {SOLUTION_FEATURES.map((feature) => {
-                const Icon = feature.icon;
+              {CORE_BENEFITS.map((benefit) => {
+                const Icon = benefit.icon;
                 return (
                   <div
-                    key={feature.title}
-                    className="flex items-start gap-3.5 rounded-xl border border-slate-200 bg-[#F8FAFC] p-5 sm:gap-4 sm:p-6"
+                    key={benefit.title}
+                    className="flex items-start gap-3.5 rounded-xl border border-slate-200 bg-[#F8FAFC] p-5 shadow-[0_4px_16px_-8px_rgba(15,23,42,0.05)] sm:gap-4 sm:p-6"
                   >
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#123D32] text-[#86EFAC]">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#16A34A]/12 text-[#16A34A]">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </div>
                     <div className="min-w-0">
                       <h3 className="font-display text-[17px] font-bold leading-snug text-[#123D32] sm:text-[18px]">
-                        {feature.title}
+                        {benefit.title}
                       </h3>
                       <p className="mt-1.5 text-[14.5px] leading-[1.58] text-[#64748B] sm:text-[15.5px]">
-                        {feature.description}
+                        {benefit.description}
                       </p>
                     </div>
                   </div>
                 );
               })}
             </div>
-
-            <ProductMockupGallery />
           </div>
         </section>
 
-        {/* SEÇÃO 6 — BÔNUS GRATUITOS */}
+        {/* SEÇÃO 6 — O QUE VOCÊ VAI RECEBER + BÔNUS GRATUITOS */}
         <section id="o-que-recebe" className="bg-[#F8FAFC] py-12 sm:py-20">
           <div className="mx-auto max-w-5xl px-5 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-3xl text-center">
+              <h2 className="font-display text-[24px] font-bold uppercase leading-[1.2] tracking-tight text-[#123D32] text-balance min-[390px]:text-[26px] sm:text-3xl">
+                TUDO O QUE VOCÊ VAI RECEBER
+              </h2>
+            </div>
+
+            {/* Card verde com mockup da Hero, balão laranja e bullets */}
+            <div className="mx-auto mt-8 max-w-xl rounded-2xl border-2 border-[#16A34A] bg-[#123D32] p-5 text-white shadow-[0_20px_48px_-18px_rgba(18,61,50,0.45)] sm:mt-10 sm:p-8">
+              <div className="flex justify-center">
+                <span className="inline-flex items-center rounded-full bg-[#F97316] px-4 py-1.5 text-[12px] font-bold tracking-wider uppercase text-white shadow-sm sm:text-[13px]">
+                  ACESSO IMEDIATO
+                </span>
+              </div>
+
+              <div className="mt-5 overflow-hidden rounded-xl bg-white p-2 shadow-md">
+                <img
+                  src={HERO_MOCKUP_IMAGE}
+                  alt="Planilha Minha Virada Financeira no notebook e celular com os dois bônus gratuitos incluídos"
+                  loading="lazy"
+                  decoding="async"
+                  className="mx-auto h-auto w-full rounded-lg object-contain"
+                />
+              </div>
+
+              <ul className="mt-6 grid grid-cols-1 gap-2.5 text-[15px] font-medium text-white sm:grid-cols-2 sm:gap-3 sm:text-[15.5px]">
+                <li className="flex items-center gap-2.5">
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#16A34A] text-white">
+                    <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                  <span>Planilha Minha Virada Financeira</span>
+                </li>
+                <li className="flex items-center gap-2.5">
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#16A34A] text-white">
+                    <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                  <span>Arquivo digital</span>
+                </li>
+                <li className="flex items-center gap-2.5">
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#16A34A] text-white">
+                    <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                  <span>Acesso vitalício</span>
+                </li>
+                <li className="flex items-center gap-2.5">
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#16A34A] text-white">
+                    <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                  <span>Facilmente aplicável</span>
+                </li>
+              </ul>
+
+              <p className="mt-4 text-center text-[11.5px] font-medium text-[#86EFAC]/90">
+                Você recebe tudo imediatamente.
+              </p>
+            </div>
+
+            <div className="mx-auto mt-12 max-w-3xl text-center sm:mt-14">
               <div className="mb-3 inline-flex items-center gap-1.5 rounded-md border border-[#16A34A]/25 bg-[#F0FDF4] px-3 py-1 font-mono text-[12px] font-semibold tracking-wider uppercase text-[#16A34A]">
                 <Gift className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Incluídos gratuitamente</span>
